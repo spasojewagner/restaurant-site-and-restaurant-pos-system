@@ -3,7 +3,8 @@ const { addOrder, getOrders, getOrderById, updateOrder, deleteOrder } = require(
 const { isVerifedUser } = require("../middlewares/tokenverification");
 const router = express.Router();
 
-router.route("/").post(isVerifedUser, addOrder);
+// Open, because guests order from the website without an account
+router.route("/").post(addOrder);
 router.route("/").get(isVerifedUser, getOrders);
 router.route("/:id").get(isVerifedUser, getOrderById);
 router.route("/:id").put(isVerifedUser, updateOrder);

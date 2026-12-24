@@ -47,7 +47,7 @@ const login = async (req, res, next) => {
         res.cookie('accesToken', accesToken, {
             maxAge: 1000 * 60 * 60 * 24 * 30,
             httpOnly: true,
-            sameTime: 'none',
+            sameSite: 'none',
             secure: true
         })
         res.status(200).json({

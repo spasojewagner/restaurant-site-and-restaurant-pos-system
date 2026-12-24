@@ -32,6 +32,7 @@ export default function Checkout() {
             customerDetails: {
                 name: formData.fullName,
                 phone: formData.phone,
+                address: formData.address,
                 guests: 1 // Ako nema polja za broj gostiju, možeš postaviti default ili dodati input
             },
             orderStatus: "In Progress",

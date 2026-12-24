@@ -4,6 +4,7 @@ const orderSchema = new mongoose.Schema({
     customerDetails: {
         name: { type: String, required: true },
         phone: { type: String, required: true },
+        address: String,
         guests: { type: Number, required: true },
     },
     orderStatus: {

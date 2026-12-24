@@ -19,12 +19,15 @@ A restaurant's public website with online ordering and table reservations, plus 
 | Route | |
 |---|---|
 | `POST /api/user/register`, `POST /api/user/login`, `POST /api/user/logout`, `GET /api/user` | staff accounts |
-| `GET/POST /api/order`, `GET/PUT/DELETE /api/order/:id` | orders (staff only) |
+| `POST /api/order` | order from the website or the POS |
+| `GET /api/order`, `GET/PUT/DELETE /api/order/:id` | orders (staff only) |
 | `GET/POST /api/table`, `PUT /api/table/:id` | tables (staff only) |
 | `POST /api/payment/create-order`, `POST /api/payment/verify-payment`, `POST /api/payment/cash-payment`, `GET /api/payment` | payments |
 | `POST /api/payment/webhook-verification` | PayPal webhook |
-| `GET/POST /api/reservations`, `PUT/DELETE /api/reservations/:id` | reservations from the website |
-| `GET/POST /api/reviews`, `DELETE /api/reviews/:id` | reviews |
+| `POST /api/reservations` | reservation from the website |
+| `GET /api/reservations`, `PUT/DELETE /api/reservations/:id` | reservations (staff only) |
+| `GET/POST /api/reviews` | reviews |
+| `DELETE /api/reviews/:id` | remove a review (staff only) |
 
 ## Running it locally
 
@@ -55,4 +58,5 @@ The API accepts requests from `localhost:5173` and `localhost:5174`.
 ## Notes
 
 - `.env` files are not committed. Each app has a `.env.example` with the variables it reads. Vite only reads `.env` from the app folder, not from `src/`.
-- Reservations and reviews can be changed from the public website without an account. That suits a demo, but a real deployment should move those actions behind staff sign-in.
+- Guests can order, book a table and leave a review without an account. Everything else needs a staff account. Staff sign-up is open to anyone, so a real deployment also needs an approval step there.
+- The API trusts the total that the website sends and doesn't yet check the PayPal payment behind a website order. Do that on the server before taking real money.

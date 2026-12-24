@@ -1,6 +1,6 @@
 import React from "react";
 import logo from "./assets/logo2.png";
-import Socials from "./components/socials";
+import Socials from "./components/Socials";
 
 
 
