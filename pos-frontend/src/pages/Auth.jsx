@@ -36,7 +36,7 @@ const Auth = () => {
     {isRegister? <Register setRegister={setRegister}/> : <Login/>}
     <div className='flex justify-center mt-6 gap-1'>
       <p className='mt-6.1text-sm text-gray-200'>{isRegister? "Already have an account?" : "Don't have an account?"}</p>
-      <a onClick={()=>setRegister(!isRegister)} href="#" className='text-yellow-400 font-semibold hover:underline'>{isRegister? "Sing In":"Sing Up"}</a>
+      <a onClick={()=>setRegister(!isRegister)} href="#" className='text-yellow-400 font-semibold hover:underline'>{isRegister? "Sign In":"Sign Up"}</a>
     </div>
       </div>
     </div>
